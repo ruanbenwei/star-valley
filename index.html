@@ -237,7 +237,7 @@ body.playing canvas#scene{cursor:none}
   align-items:center;justify-content:center;transform-origin:50% 50%;transform:translate(-50%,-50%)}
 /* ---------- 标题：风景主视觉（左下角标题 + 胶囊按钮） ---------- */
 #title{background:#070a09}
-#title .hero,#title .hLq{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#title .hero,#title .hLq{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);object-fit:cover;display:block}
 #title .hLq{filter:blur(7px) saturate(1.05);opacity:.55;transform:scale(1.03)}
 #title .hero{opacity:0;transition:opacity 1s ease}
 #title .hero.on{opacity:1}
