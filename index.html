@@ -438,8 +438,8 @@ body.playing canvas#scene{cursor:none}
 
 <!-- ================= 标题 ================= -->
 <div id="title" class="screen">
-  <img class="hLq" src="hero_lq.jpg?v=20261207220930" alt="">
-  <img class="hero" id="heroHd" src="hero.jpg?v=20261207220930" alt="" onload="this.classList.add('on')">
+  <img class="hLq" src="hero_lq.jpg?v=20261207221311" alt="">
+  <img class="hero" id="heroHd" src="hero.jpg?v=20261207221311" alt="" onload="this.classList.add('on')">
   <div class="shade"></div>
   <div class="sc">
   <div class="mark">
@@ -506,10 +506,11 @@ window.__engineReady = false;
     'https://registry.npmmirror.com/three/0.160.0/files/build/three.min.js',
     'https://lib.baomitu.com/three.js/0.160.0/three.min.js',
     'https://cdn.staticfile.net/three.js/0.160.0/three.min.js',
-    'https://unpkg.com/three@0.160.0/build/three.min.js'
+    'https://unpkg.com/three@0.160.0/build/three.min.js',
+    'three.min.js?20261207221311'
   ];
   window.__deferBoot = true;
-  window.__BUILD = '20261207220930';
+  window.__BUILD = '20261207221311';
   var tip = document.getElementById('loadText');
   var gameOk = false, threeOk = false, booted = false;
 
@@ -520,12 +521,18 @@ window.__engineReady = false;
   function tryBoot(){
     if (booted || !gameOk || !threeOk || !window.THREE) return;
     booted = true;
+    clearTimeout(slowTimer);
     try { boot(); }
     catch(e){ if (tip) tip.textContent = '启动失败：' + (e && e.message ? e.message : e); }
   }
 
+  // 网速慢时把状态说清楚，别让人以为卡死了
+  var slowTimer = setTimeout(function(){
+    if (!booted && tip) tip.textContent = '网速较慢，正在下载 3D 引擎（约 700KB）…';
+  }, 12000);
+
   // ① 先把游戏脚本“预下载”下来（只是下载，不执行——它必须在引擎之后才跑）
-  var GAME_URL = 'game.js?20261207220930';
+  var GAME_URL = 'game.js?20261207221311';
   var pl = document.createElement('link');
   pl.rel = 'preload'; pl.as = 'script'; pl.href = GAME_URL;
   document.head.appendChild(pl);
