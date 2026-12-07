@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Star Valley</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%23131518'/%3E%3Cpath d='M50 13c3.6 24.4 12 32.8 36.4 36.4C62 53 53.6 61.4 50 85.8 46.4 61.4 38 53 13.6 49.4 38 45.8 46.4 37.4 50 13z' fill='%23fffdf6'/%3E%3C/svg%3E"
 <link rel="preconnect" href="https://registry.npmmirror.com" crossorigin>
 <link rel="preload" as="script" href="https://registry.npmmirror.com/three/0.160.0/files/build/three.min.js">
 <link rel="preload" as="style" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" onload="this.rel='stylesheet'">
@@ -249,6 +250,8 @@ body.playing canvas#scene{cursor:none}
   transform:translate(-50%,-52%);pointer-events:none;
   background:radial-gradient(closest-side,rgba(3,7,7,.62),rgba(3,7,7,.34) 62%,rgba(3,7,7,0))}
 #title .mark{position:relative;text-align:center}
+#title .logo{width:54px;height:54px;margin:0 auto 20px;display:block;
+  filter:drop-shadow(0 8px 28px rgba(0,0,0,.55))}
 #title h1{font-family:"Noto Serif SC",serif;font-size:clamp(48px,6.6vw,86px);font-weight:600;line-height:1.04;
   letter-spacing:.5px;color:#fffdf6;text-shadow:0 8px 44px rgba(0,0,0,.6)}
 #title .tagline{margin-top:14px;font-size:15px;letter-spacing:2.4px;font-weight:300;color:rgba(255,252,242,.82);
@@ -438,11 +441,15 @@ body.playing canvas#scene{cursor:none}
 
 <!-- ================= 标题 ================= -->
 <div id="title" class="screen">
-  <img class="hLq" src="hero_lq.jpg?v=20261207221311" alt="">
-  <img class="hero" id="heroHd" src="hero.jpg?v=20261207221311" alt="" onload="this.classList.add('on')">
+  <img class="hLq" src="hero_lq.jpg?v=20261207223233" alt="">
+  <img class="hero" id="heroHd" src="hero.jpg?v=20261207223233" alt="" onload="this.classList.add('on')">
   <div class="shade"></div>
   <div class="sc">
   <div class="mark">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+      <rect width="100" height="100" rx="23" fill="#141619"/>
+      <path d="M50 13c3.6 24.4 12 32.8 36.4 36.4C62 53 53.6 61.4 50 85.8 46.4 61.4 38 53 13.6 49.4 38 45.8 46.4 37.4 50 13z" fill="#fffdf6"/>
+    </svg>
     <h1>Star Valley</h1>
     <div class="tagline">山谷里的农场，一年四季。种地、钓鱼、养牲畜、和村民交朋友。</div>
   </div>
@@ -507,10 +514,10 @@ window.__engineReady = false;
     'https://lib.baomitu.com/three.js/0.160.0/three.min.js',
     'https://cdn.staticfile.net/three.js/0.160.0/three.min.js',
     'https://unpkg.com/three@0.160.0/build/three.min.js',
-    'three.min.js?20261207221311'
+    'three.min.js?20261207223233'
   ];
   window.__deferBoot = true;
-  window.__BUILD = '20261207221311';
+  window.__BUILD = '20261207223233';
   var tip = document.getElementById('loadText');
   var gameOk = false, threeOk = false, booted = false;
 
@@ -532,7 +539,7 @@ window.__engineReady = false;
   }, 12000);
 
   // ① 先把游戏脚本“预下载”下来（只是下载，不执行——它必须在引擎之后才跑）
-  var GAME_URL = 'game.js?20261207221311';
+  var GAME_URL = 'game.js?20261207223233';
   var pl = document.createElement('link');
   pl.rel = 'preload'; pl.as = 'script'; pl.href = GAME_URL;
   document.head.appendChild(pl);
