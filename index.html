@@ -244,13 +244,16 @@ body.playing canvas#scene{cursor:none}
 #title .shade{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top,rgba(3,7,7,.94) 0%,rgba(3,7,7,.74) 24%,rgba(3,7,7,.26) 50%,rgba(3,7,7,0) 72%),
              linear-gradient(to bottom,rgba(3,7,7,.42),rgba(3,7,7,0) 20%)}
-#title .sc{justify-content:flex-end;align-items:flex-start;padding:0 0 76px 92px}
-#title .mark{text-align:left}
-#title h1{font-family:"Noto Serif SC",serif;font-size:clamp(52px,7.4vw,94px);font-weight:600;line-height:1.04;
+#title .sc{justify-content:center;align-items:center;padding:0}
+#title .sc::before{content:'';position:absolute;left:50%;top:50%;width:1180px;height:560px;
+  transform:translate(-50%,-52%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(3,7,7,.62),rgba(3,7,7,.34) 62%,rgba(3,7,7,0))}
+#title .mark{position:relative;text-align:center}
+#title h1{font-family:"Noto Serif SC",serif;font-size:clamp(48px,6.6vw,86px);font-weight:600;line-height:1.04;
   letter-spacing:.5px;color:#fffdf6;text-shadow:0 8px 44px rgba(0,0,0,.6)}
-#title .tagline{margin-top:15px;font-size:15px;letter-spacing:2.4px;font-weight:300;color:rgba(255,252,242,.82);
+#title .tagline{margin-top:14px;font-size:15px;letter-spacing:2.4px;font-weight:300;color:rgba(255,252,242,.82);
   text-shadow:0 2px 20px rgba(0,0,0,.7)}
-#title .btns{display:flex;gap:14px;margin-top:32px}
+#title .btns{position:relative;display:flex;gap:14px;margin-top:30px;justify-content:center}
 .btn{font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:3px;padding:14px 34px;border-radius:999px;
   border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.04);color:#fffdf6;cursor:pointer;
   transition:.22s;box-shadow:0 10px 30px rgba(0,0,0,.28)}
@@ -258,6 +261,13 @@ body.playing canvas#scene{cursor:none}
 .btn.primary{background:#f5f2e9;border-color:#f5f2e9;color:#20211d}
 .btn.primary:hover{background:#fffdf7;border-color:#fffdf7;box-shadow:0 14px 34px rgba(0,0,0,.4)}
 .btn.ghost{border-color:rgba(255,255,255,.5);color:#fbf8ef;background:rgba(255,255,255,.03)}
+
+/* 有新版本时的提示（缓存过期也能第一时间看到更新） */
+#newVer{position:fixed;right:18px;bottom:18px;z-index:95;display:none;
+  padding:10px 16px;border-radius:999px;font-size:12.5px;letter-spacing:1px;cursor:pointer;
+  background:rgba(245,242,233,.95);color:#20211d;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+#newVer.on{display:block;animation:nvPop .3s ease}
+@keyframes nvPop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 
 #pause .box{width:340px;padding:26px;text-align:center}
 #pause .box h2{justify-content:center;margin-bottom:6px}
@@ -313,6 +323,7 @@ body.playing canvas#scene{cursor:none}
 <div id="hurt"></div>
 <div id="grade"></div>
 <div id="seasonFlash"></div>
+<div id="newVer">发现新版本 · 点此刷新</div>
 <div id="fade"></div>
 <div id="tpFade"></div>
 
@@ -427,8 +438,8 @@ body.playing canvas#scene{cursor:none}
 
 <!-- ================= 标题 ================= -->
 <div id="title" class="screen">
-  <img class="hLq" src="hero_lq.jpg" alt="">
-  <img class="hero" id="heroHd" src="hero.jpg" alt="" onload="this.classList.add('on')">
+  <img class="hLq" src="hero_lq.jpg?v=20261207220930" alt="">
+  <img class="hero" id="heroHd" src="hero.jpg?v=20261207220930" alt="" onload="this.classList.add('on')">
   <div class="shade"></div>
   <div class="sc">
   <div class="mark">
@@ -498,6 +509,7 @@ window.__engineReady = false;
     'https://unpkg.com/three@0.160.0/build/three.min.js'
   ];
   window.__deferBoot = true;
+  window.__BUILD = '20261207220930';
   var tip = document.getElementById('loadText');
   var gameOk = false, threeOk = false, booted = false;
 
@@ -513,15 +525,16 @@ window.__engineReady = false;
   }
 
   // ① 先把游戏脚本“预下载”下来（只是下载，不执行——它必须在引擎之后才跑）
+  var GAME_URL = 'game.js?20261207220930';
   var pl = document.createElement('link');
-  pl.rel = 'preload'; pl.as = 'script'; pl.href = 'game.js';
+  pl.rel = 'preload'; pl.as = 'script'; pl.href = GAME_URL;
   document.head.appendChild(pl);
 
   function loadGame(){
     if (window.__gameReq) return;
     window.__gameReq = true;
     var g = document.createElement('script');
-    g.src = 'game.js';
+    g.src = GAME_URL;
     g.async = false;
     g.onload = function(){ gameOk = true; tryBoot(); };
     g.onerror = function(){ fail('游戏脚本加载失败'); };
@@ -551,6 +564,29 @@ window.__engineReady = false;
     if (gameOk && (threeOk || window.THREE)){ threeOk = true; clearInterval(poll); tryBoot(); }
     else if (window.THREE && !window.__gameReq){ threeOk = true; loadGame(); }
   }, 150);
+
+  // ④ 版本校验：每次打开都对比 build.txt，页面和脚本永远不会“一新一旧”打架
+  (function checkVer(){
+    var nv = document.getElementById('newVer');
+    var jumped = /[?&]v=/.test(location.search);
+    fetch('build.txt?_=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.text() : ''; })
+      .then(function(t){
+        t = (t || '').trim();
+        if (!t || t === window.__BUILD || !nv) return;
+        nv.classList.add('on');
+        function go(){ location.href = location.pathname + '?v=' + t; }
+        nv.addEventListener('click', go);
+        var waited = 0;
+        var iv = setInterval(function(){
+          waited++;
+          var gm = (window.G && window.G.mode) || 'title';
+          if (!jumped && waited >= 6 && gm === 'title'){ clearInterval(iv); go(); }
+          if (waited > 90) clearInterval(iv);
+        }, 1000);
+      })
+      .catch(function(){});
+  })();
 })();
 </script>
 
