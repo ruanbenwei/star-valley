@@ -442,7 +442,7 @@ body.playing canvas#scene{cursor:none}
 <!-- ================= 标题 ================= -->
 <div id="title" class="screen">
   <img class="hLq" src="hero_lq.jpg?v=33d01f30" alt="">
-  <img class="hero" id="heroHd" src="hero.jpg?v=88aff022" alt="" onload="this.classList.add('on')">
+  <img class="hero" id="heroHd" src="hero.jpg?v=88aff022" alt="" fetchpriority="low" onload="this.classList.add('on')">
   <div class="shade"></div>
   <div class="sc">
   <div class="mark">
@@ -517,7 +517,7 @@ window.__engineReady = false;
     'three.min.js?ccabb6c3'
   ];
   window.__deferBoot = true;
-  window.__BUILD = '20261207225259';
+  window.__BUILD = '20261207225626';
   var tip = document.getElementById('loadText');
   var gameOk = false, threeOk = false, booted = false;
 
