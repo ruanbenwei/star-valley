@@ -512,13 +512,21 @@ window.__engineReady = false;
     catch(e){ if (tip) tip.textContent = '启动失败：' + (e && e.message ? e.message : e); }
   }
 
-  // ① 游戏脚本（本仓库文件，与引擎同时下载）
-  var g = document.createElement('script');
-  g.src = 'game.js';
-  g.async = false;
-  g.onload = function(){ gameOk = true; tryBoot(); };
-  g.onerror = function(){ fail('游戏脚本加载失败'); };
-  document.head.appendChild(g);
+  // ① 先把游戏脚本“预下载”下来（只是下载，不执行——它必须在引擎之后才跑）
+  var pl = document.createElement('link');
+  pl.rel = 'preload'; pl.as = 'script'; pl.href = 'game.js';
+  document.head.appendChild(pl);
+
+  function loadGame(){
+    if (window.__gameReq) return;
+    window.__gameReq = true;
+    var g = document.createElement('script');
+    g.src = 'game.js';
+    g.async = false;
+    g.onload = function(){ gameOk = true; tryBoot(); };
+    g.onerror = function(){ fail('游戏脚本加载失败'); };
+    document.head.appendChild(g);
+  }
 
   // ② 3D 引擎（国内 CDN 依次尝试，每个最多等 8 秒）
   var i = 0;
@@ -530,7 +538,7 @@ window.__engineReady = false;
     s.src = CDNS[i++];
     s.async = false;
     s.onload = function(){ if (settled) return; settled = true; clearTimeout(timer);
-      if (window.THREE){ threeOk = true; tryBoot(); } else next(); };
+      if (window.THREE){ threeOk = true; loadGame(); } else next(); };
     s.onerror = function(){ if (settled) return; settled = true; clearTimeout(timer); next(); };
     document.head.appendChild(s);
   }
@@ -541,6 +549,7 @@ window.__engineReady = false;
     if (window.__gameLoaded) gameOk = true;
     if (booted){ clearInterval(poll); return; }
     if (gameOk && (threeOk || window.THREE)){ threeOk = true; clearInterval(poll); tryBoot(); }
+    else if (window.THREE && !window.__gameReq){ threeOk = true; loadGame(); }
   }, 150);
 })();
 </script>
