@@ -441,8 +441,8 @@ body.playing canvas#scene{cursor:none}
 
 <!-- ================= 标题 ================= -->
 <div id="title" class="screen">
-  <img class="hLq" src="hero_lq.jpg?v=20261207223233" alt="">
-  <img class="hero" id="heroHd" src="hero.jpg?v=20261207223233" alt="" onload="this.classList.add('on')">
+  <img class="hLq" src="hero_lq.jpg?v=33d01f30" alt="">
+  <img class="hero" id="heroHd" src="hero.jpg?v=88aff022" alt="" onload="this.classList.add('on')">
   <div class="shade"></div>
   <div class="sc">
   <div class="mark">
@@ -514,10 +514,10 @@ window.__engineReady = false;
     'https://lib.baomitu.com/three.js/0.160.0/three.min.js',
     'https://cdn.staticfile.net/three.js/0.160.0/three.min.js',
     'https://unpkg.com/three@0.160.0/build/three.min.js',
-    'three.min.js?20261207223233'
+    'three.min.js?ccabb6c3'
   ];
   window.__deferBoot = true;
-  window.__BUILD = '20261207223233';
+  window.__BUILD = '20261207225259';
   var tip = document.getElementById('loadText');
   var gameOk = false, threeOk = false, booted = false;
 
@@ -539,7 +539,7 @@ window.__engineReady = false;
   }, 12000);
 
   // ① 先把游戏脚本“预下载”下来（只是下载，不执行——它必须在引擎之后才跑）
-  var GAME_URL = 'game.js?20261207223233';
+  var GAME_URL = 'game.js?79c91e5f';
   var pl = document.createElement('link');
   pl.rel = 'preload'; pl.as = 'script'; pl.href = GAME_URL;
   document.head.appendChild(pl);
@@ -579,25 +579,16 @@ window.__engineReady = false;
     else if (window.THREE && !window.__gameReq){ threeOk = true; loadGame(); }
   }, 150);
 
-  // ④ 版本校验：每次打开都对比 build.txt，页面和脚本永远不会“一新一旧”打架
+  // ④ 版本校验：对比 build.txt，发现线上更新就提示（不自动跳转，避免二次加载）
   (function checkVer(){
     var nv = document.getElementById('newVer');
-    var jumped = /[?&]v=/.test(location.search);
     fetch('build.txt?_=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.text() : ''; })
       .then(function(t){
         t = (t || '').trim();
         if (!t || t === window.__BUILD || !nv) return;
         nv.classList.add('on');
-        function go(){ location.href = location.pathname + '?v=' + t; }
-        nv.addEventListener('click', go);
-        var waited = 0;
-        var iv = setInterval(function(){
-          waited++;
-          var gm = (window.G && window.G.mode) || 'title';
-          if (!jumped && waited >= 6 && gm === 'title'){ clearInterval(iv); go(); }
-          if (waited > 90) clearInterval(iv);
-        }, 1000);
+        nv.addEventListener('click', function(){ location.reload(); });
       })
       .catch(function(){});
   })();
