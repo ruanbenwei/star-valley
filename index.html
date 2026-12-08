@@ -15,7 +15,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#080d0c;color:#f6eed
   font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body{user-select:none;cursor:default}
-canvas#scene{position:fixed;inset:0;display:block;width:100%;height:100%;filter:saturate(.88) contrast(1.07) brightness(1.0)}
+canvas#scene{position:fixed;inset:0;display:block;width:100%;height:100%;filter:saturate(.92) contrast(1.13) brightness(.99)}
 body.playing canvas#scene{cursor:none}
 
 /* ---------- 电影感叠层 ---------- */
@@ -517,7 +517,7 @@ window.__engineReady = false;
     'three.min.js?ccabb6c3'
   ];
   window.__deferBoot = true;
-  window.__BUILD = '20261207225626';
+  window.__BUILD = '20261208135400';
   var tip = document.getElementById('loadText');
   var gameOk = false, threeOk = false, booted = false;
 
@@ -539,7 +539,7 @@ window.__engineReady = false;
   }, 12000);
 
   // ① 先把游戏脚本“预下载”下来（只是下载，不执行——它必须在引擎之后才跑）
-  var GAME_URL = 'game.js?79c91e5f';
+  var GAME_URL = 'game.js?54016e2b';
   var pl = document.createElement('link');
   pl.rel = 'preload'; pl.as = 'script'; pl.href = GAME_URL;
   document.head.appendChild(pl);
