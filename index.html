@@ -507,6 +507,7 @@ window.__engineReady = false;
 
 <script>
 
+window.__TEXMAP={"bark_diff":"tex/bark_diff.jpg?v=8a9b7cbd","bark_nor":"tex/bark_nor.jpg?v=ab495679","foliage":"tex/foliage.png?v=850020cd","ground_diff":"tex/ground_diff.jpg?v=0354d337","ground_nor":"tex/ground_nor.jpg?v=996b6cb9","ground_rough":"tex/ground_rough.jpg?v=32210de6","needles":"tex/needles.png?v=392be28b"};
 /* Star Valley · web loader：游戏脚本 + 国内 CDN 引擎并行下载，两边就绪即开跑 */
 (function(){
   var CDNS = [
@@ -517,7 +518,7 @@ window.__engineReady = false;
     'three.min.js?ccabb6c3'
   ];
   window.__deferBoot = true;
-  window.__BUILD = '20261208135723';
+  window.__BUILD = '20261208142511';
   var tip = document.getElementById('loadText');
   var gameOk = false, threeOk = false, booted = false;
 
@@ -539,7 +540,7 @@ window.__engineReady = false;
   }, 12000);
 
   // ① 先把游戏脚本“预下载”下来（只是下载，不执行——它必须在引擎之后才跑）
-  var GAME_URL = 'game.js?7106250f';
+  var GAME_URL = 'game.js?9df1784a';
   var pl = document.createElement('link');
   pl.rel = 'preload'; pl.as = 'script'; pl.href = GAME_URL;
   document.head.appendChild(pl);
