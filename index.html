@@ -507,7 +507,7 @@ window.__engineReady = false;
 
 <script>
 
-window.__TEXMAP={"bark_diff":"tex/bark_diff.jpg?v=8a9b7cbd","bark_nor":"tex/bark_nor.jpg?v=ab495679","foliage":"tex/foliage.png?v=850020cd","grass_tuft":"tex/grass_tuft.png?v=00203a04","ground_diff":"tex/ground_diff.jpg?v=2a4751c6","ground_nor":"tex/ground_nor.jpg?v=996b6cb9","ground_rough":"tex/ground_rough.jpg?v=32210de6","needles":"tex/needles.png?v=392be28b","plank_diff":"tex/plank_diff.jpg?v=47604c89","plank_nor":"tex/plank_nor.jpg?v=bfcbaaf4","plank_rough":"tex/plank_rough.jpg?v=8ffb5883","plaster_diff":"tex/plaster_diff.jpg?v=6b4bcf51","plaster_nor":"tex/plaster_nor.jpg?v=e632279f","plaster_rough":"tex/plaster_rough.jpg?v=a84b5839","road_detail":"tex/road_detail.jpg?v=c39a1b77","roof_diff":"tex/roof_diff.jpg?v=cef03c2e","roof_nor":"tex/roof_nor.jpg?v=5a764043","roof_rough":"tex/roof_rough.jpg?v=6c8787f9","sky_hdr":"tex/sky_hdr.hdr?v=66815a75","sky_pan":"tex/sky_pan.jpg?v=f92e0a08","sky":"tex/sky.jpg?v=9baa05d1"};
+window.__TEXMAP={"bark_diff":"tex/bark_diff.jpg?v=8a9b7cbd","bark_nor":"tex/bark_nor.jpg?v=ab495679","foliage":"tex/foliage.png?v=850020cd","grass_tuft":"tex/grass_tuft.png?v=00203a04","ground_diff":"tex/ground_diff.jpg?v=2a4751c6","ground_nor":"tex/ground_nor.jpg?v=996b6cb9","ground_rough":"tex/ground_rough.jpg?v=32210de6","needles":"tex/needles.png?v=392be28b","plank_diff":"tex/plank_diff.jpg?v=47604c89","plank_nor":"tex/plank_nor.jpg?v=bfcbaaf4","plank_rough":"tex/plank_rough.jpg?v=8ffb5883","plaster_diff":"tex/plaster_diff.jpg?v=6b4bcf51","plaster_nor":"tex/plaster_nor.jpg?v=e632279f","plaster_rough":"tex/plaster_rough.jpg?v=a84b5839","ripple_nor":"tex/ripple_nor.png?v=fec98614","road_detail":"tex/road_detail.jpg?v=c39a1b77","roof_diff":"tex/roof_diff.jpg?v=cef03c2e","roof_nor":"tex/roof_nor.jpg?v=5a764043","roof_rough":"tex/roof_rough.jpg?v=6c8787f9","sky_hdr":"tex/sky_hdr.hdr?v=66815a75","sky_pan":"tex/sky_pan.jpg?v=f92e0a08","sky":"tex/sky.jpg?v=9baa05d1"};
 /* Star Valley · web loader：游戏脚本 + 国内 CDN 引擎并行下载，两边就绪即开跑 */
 (function(){
   var CDNS = [
@@ -518,7 +518,7 @@ window.__TEXMAP={"bark_diff":"tex/bark_diff.jpg?v=8a9b7cbd","bark_nor":"tex/bark
     'three.min.js?ccabb6c3'
   ];
   window.__deferBoot = true;
-  window.__BUILD = '20261210091625';
+  window.__BUILD = '20261210100717';
   var tip = document.getElementById('loadText');
   var gameOk = false, threeOk = false, booted = false;
 
@@ -540,7 +540,7 @@ window.__TEXMAP={"bark_diff":"tex/bark_diff.jpg?v=8a9b7cbd","bark_nor":"tex/bark
   }, 12000);
 
   // ① 先把游戏脚本“预下载”下来（只是下载，不执行——它必须在引擎之后才跑）
-  var GAME_URL = 'game.js?817c80ef';
+  var GAME_URL = 'game.js?ab3dfd07';
   var pl = document.createElement('link');
   pl.rel = 'preload'; pl.as = 'script'; pl.href = GAME_URL;
   document.head.appendChild(pl);
